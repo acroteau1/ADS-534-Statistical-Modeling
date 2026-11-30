@@ -21,13 +21,13 @@ run;
 
 /* Fit the logistic regression model */
 proc logistic data = work.lowbwt;
-	model grmhem = apgar5; 
+	model grmhem(event = '1') = apgar5; 
 run;
 
 /* Predict the probability for Apgar score of 3 */
 /* Calculate predicted probabilities */
 proc logistic data = work.lowbwt;
-   model grmhem = apgar5 / LINK = LOGIT;
+   model grmhem(event = '1') = apgar5 / LINK = LOGIT;
    output out = PredictedProb1 predicted = p_GrmHem;
 run;
 
@@ -45,7 +45,7 @@ run;
 /* Determine the OR of germ with 1-unit increase */
 /* Calculate predicted probabilities */
 proc logistic data = work.lowbwt;
-   model grmhem = apgar5 / LINK = LOGIT;
+   model grmhem(event = '1') = apgar5 / LINK = LOGIT;
    output out = PredictedProb2 predicted = p_GrmHem;
 run;
 
@@ -63,12 +63,12 @@ run;
 /* Determine the OR of germ with 3-unit increase */
 /* Fit the logistic regression model */
 proc logistic data = work.lowbwt;
-	model grmhem = tox / LINK = LOGIT;
+	model grmhem(event = '1') = tox / LINK = LOGIT;
 run;
 
 /* Calculate predicted probabilities */
 proc logistic data = work.lowbwt;
-   model grmhem = tox / LINK = LOGIT;
+   model grmhem(event = '1') = tox / LINK = LOGIT;
    output out = PredictedProb predicted = p_GrmHem;
 run;
 
